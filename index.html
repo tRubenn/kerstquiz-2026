@@ -3,6 +3,8 @@
 if(!t){s.textContent="Deze link is niet compleet. Vraag de hele link aan de quizmaster.";return}
 const b=Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey("raw",b,"AES-GCM",false,["decrypt"]);
 const d=await new Blob(await Promise.all([...Array(2).keys()].map(async j=>{const r=await fetch("quiz-"+j+".bin?c3cd52a5");if(!r.ok)throw 0;return r.blob()}))).arrayBuffer(),p=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12));
-const h=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream("gzip"))).text();sessionStorage.setItem("kq",t);document.open();document.write(h);document.close()}
+const h=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream("gzip"))).text();sessionStorage.setItem("kq",t);document.open();
+document.write(h.replace("1.9:vraagt?1.7:1.8", "1.2:vraagt?1.2:1.2")); // SNELHEID: uitroepen, vragen, gewone zinnen
+document.close()}
 catch(e){s.textContent="Openen lukt niet. Controleer of je de hele link hebt en internet, en probeer het opnieuw."}})()
 </script></body></html>
