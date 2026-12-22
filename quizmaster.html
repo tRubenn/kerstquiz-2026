@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Kerstquiz</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#a3142a;color:#fff6e6;font:20px Georgia,serif;text-align:center;padding:1em;box-sizing:border-box}</style></head><body><p id="s">De kerstman pakt de quiz uit…</p><script>
+(async()=>{const s=document.getElementById("s");let t=location.hash.slice(1);try{t=t||sessionStorage.getItem("kq")||"";
+if(!t){s.textContent="Deze link is niet compleet. Vraag de hele link aan de quizmaster.";return}
+const b=Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey("raw",b,"AES-GCM",false,["decrypt"]);
+const d=await new Blob(await Promise.all([...Array(1).keys()].map(async j=>{const r=await fetch("quizmaster-"+j+".bin?176ea9fc");if(!r.ok)throw 0;return r.blob()}))).arrayBuffer(),p=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12));
+const h=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream("gzip"))).text();sessionStorage.setItem("kq",t);document.open();document.write(h);document.close()}
+catch(e){s.textContent="Openen lukt niet. Controleer of je de hele link hebt en internet, en probeer het opnieuw."}})()
+</script></body></html>
